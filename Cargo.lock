@@ -1261,11 +1261,15 @@ version = "4.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "708b509edf7889e53d7efb0ffadd994cc6c2345ccb62f55cfd6b0682165e4fa6"
 dependencies = [
+ "aes 0.8.4",
+ "block-padding 0.3.3",
+ "cbc 0.1.2",
  "dbus",
  "fastrand",
+ "hkdf",
  "num",
  "once_cell",
- "openssl",
+ "sha2 0.10.9",
  "zeroize",
 ]
 
