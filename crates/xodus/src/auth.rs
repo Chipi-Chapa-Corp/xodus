@@ -376,6 +376,9 @@ pub async fn sisu_identity_for(
         .map_err(|e| format!("SISU failed: {e}"))?;
 
     let key = auth.request_signer().keypair;
+    // Keep the existing PKCS#8 encoding used by persisted SISU identities.
+    let key = p256::SecretKey::from_slice(key.to_bytes().as_ref())
+        .map_err(|e| format!("could not import the SISU signing key: {e}"))?;
     let key_pkcs8 = key
         .to_pkcs8_der()
         .map_err(|e| format!("could not export the SISU signing key: {e}"))?
